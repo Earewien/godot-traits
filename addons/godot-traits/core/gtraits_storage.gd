@@ -246,7 +246,7 @@ func _free_trait_instance(receiver: Object, trait_instance: Object) -> void:
 
 func _remove_trait_dependencies(receiver: Object, trait_instance: Object) -> void:
     # Remove this trait from the dependency of other traits
-    var dependency_of: Dictionary = trait_instance.get_meta(META_DEPENDENCY_OF_PROPERTY)
+    var dependency_of: Dictionary = trait_instance.get_meta(META_DEPENDENCY_OF_PROPERTY, {})
     for dependency_of_trait in dependency_of:
         if dependency_of_trait.get_ref() != null:
             dependency_of_trait.get_ref().get_meta(META_DEPENDENCIES_PROPERTY).erase(weakref(trait_instance))
@@ -257,7 +257,7 @@ func _remove_trait_dependencies(receiver: Object, trait_instance: Object) -> voi
         return
 
     # Remove this trait dependencies from the receiver
-    var dependencies: Dictionary = trait_instance.get_meta(META_DEPENDENCIES_PROPERTY)
+    var dependencies: Dictionary = trait_instance.get_meta(META_DEPENDENCIES_PROPERTY, {})
     for dependency in dependencies:
         if dependency.get_ref() != null:
             # Only auto remove non top level dependencies
